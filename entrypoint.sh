@@ -46,7 +46,7 @@ add_user() {
 
     # Check if the user is a samba user
     pdb_output=$(pdbedit -s "$cfg" -L) #Do not combine the two commands into one, as this could lead to issues with the execution order and proper passing of variables.
-    if echo "$pdb_output" | grep -q "^$username:"; then
+    if grep -q "^$username:" <<<"$pdb_output"; then
         # skip samba password update if password is * or !
         if [[ $password != "*" && $password != "!" ]]; then
             # If the user is a samba user, update its password in case it changed
