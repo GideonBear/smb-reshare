@@ -50,14 +50,14 @@ add_user() {
         # skip samba password update if password is * or !
         if [[ $password != "*" && $password != "!" ]]; then
             # If the user is a samba user, update its password in case it changed
-            echo -e "$password\n$password" | smbpasswd -c "$cfg" -s "$username" >/dev/null || {
+            printf '%s\n%s\n' "$password" "$password" | smbpasswd -c "$cfg" -s "$username" >/dev/null || {
                 echo "Failed to update Samba password for $username"
                 return 1
             }
         fi
     else
         # If the user is not a samba user, create it and set a password
-        echo -e "$password\n$password" | smbpasswd -a -c "$cfg" -s "$username" >/dev/null || {
+        printf '%s\n%s\n' "$password" "$password" | smbpasswd -a -c "$cfg" -s "$username" >/dev/null || {
             echo "Failed to add Samba user $username"
             return 1
         }
